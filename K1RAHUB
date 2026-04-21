@@ -1,0 +1,111 @@
+-- K1RA HUB: ICONIC EDITION (Cyber-Red)
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local LeftBar = Instance.new("Frame")
+local TabContainer = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Glow = Instance.new("ImageLabel")
+
+-- GUI SETUP
+ScreenGui.Parent = game.CoreGui
+Main.Name = "K1RA_HUB"
+Main.Parent = ScreenGui
+Main.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+Main.BorderSizePixel = 0
+Main.Position = UDim2.new(0.5, -225, 0.5, -150)
+Main.Size = UDim2.new(0, 450, 0, 300)
+Main.Active = true
+Main.Draggable = true
+
+-- Glowing Border Effect
+local UIStroke = Instance.new("UIStroke")
+UIStroke.Thickness = 2
+UIStroke.Color = Color3.fromRGB(255, 0, 4)
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+UIStroke.Parent = Main
+
+-- Left-Side Sidebar (Iconic Vertical Look)
+LeftBar.Parent = Main
+LeftBar.BackgroundColor3 = Color3.fromRGB(15, 0, 0)
+LeftBar.Size = UDim2.new(0, 120, 1, 0)
+LeftBar.BorderSizePixel = 0
+
+Title.Parent = LeftBar
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Text = "K1RA"
+Title.TextColor3 = Color3.fromRGB(255, 0, 0)
+Title.Font = Enum.Font.Antique -- Giving it that iconic, aggressive font
+Title.TextSize = 35
+
+-- TAB CONTAINER
+TabContainer.Parent = Main
+TabContainer.Position = UDim2.new(0, 130, 0, 20)
+TabContainer.Size = UDim2.new(1, -140, 1, -40)
+TabContainer.BackgroundTransparency = 1
+
+local UIList = Instance.new("UIListLayout")
+UIList.Parent = TabContainer
+UIList.Padding = UDim.new(0, 10)
+
+-- FEATURE CREATOR
+local function addFeature(name, callback)
+    local btn = Instance.new("TextButton")
+    btn.Parent = TabContainer
+    btn.Size = UDim2.new(1, 0, 0, 35)
+    btn.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    btn.Text = " [ " .. name .. " ] "
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Font = Enum.Font.Code
+    btn.TextSize = 14
+    btn.AutoButtonColor = true
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 4)
+    corner.Parent = btn
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Thickness = 1
+    stroke.Color = Color3.fromRGB(60, 0, 0)
+    stroke.Parent = btn
+
+    btn.MouseButton1Click:Connect(callback)
+end
+
+-- LOADING CORE FEATURES
+addFeature("AUTO STEAL: ON", function()
+    -- Your Auto Steal Logic
+    print("K1RA: Scanning for Brainrots...")
+end)
+
+addFeature("SERVER HOPPER", function()
+    local Http = game:GetService("HttpService")
+    local TPS = game:GetService("TeleportService")
+    local s = Http:JSONDecode(game:HttpGet("https://roblox.com"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100"))
+    for _, v in pairs(s.data) do
+        if v.playing < v.maxPlayers and v.id ~= game.JobId then
+            TPS:TeleportToPlaceInstance(game.PlaceId, v.id)
+        end
+    end
+end)
+
+addFeature("ANTI-DISCO BEE/TURRET", function()
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v.Name == "DiscoBee" or v.Name == "Turret" then v:Destroy() end
+    end
+end)
+
+addFeature("DESYNC (GHOST MODE)", function()
+    local hrp = game.Players.LocalPlayer.Character.HumanoidRootPart
+    game:GetService("RunService").Stepped:Connect(function()
+        hrp.Velocity = Vector3.new(0, 0, 0)
+        hrp.CFrame = hrp.CFrame * CFrame.new(0, 0.0001, 0)
+    end)
+end)
+
+addFeature("FPS OPTIMIZER (1 FPS)", function()
+    setfpscap(1)
+end)
+
+addFeature("CLOSE GUI", function()
+    ScreenGui:Destroy()
+end)
